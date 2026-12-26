@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact card</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e4eee9;color:#123e39;display:grid;place-items:center;min-height:100svh;padding:20px;font:17px/1.5 system-ui}
+main{width:min(100%,440px);background:#fffef8;border-radius:26px;overflow:hidden;box-shadow:0 18px 55px #123e391c}
+svg{display:block;width:100%}
+section{padding:clamp(22px,7vw,36px);overflow-wrap:anywhere}
+h1{font:normal 48px/1.1 Georgia;margin:0}
+p{margin:10px 0 24px;color:#49645e}
+div{border-top:1px solid #d7e1db;padding:14px 0}
+b{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;color:#477069}
+a{color:inherit;text-underline-offset:4px}
+#map{display:block;background:#124c42;color:white;text-align:center;text-decoration:none;border-radius:14px;padding:14px;margin-top:12px;font-weight:600}
+#map:hover{background:#236b58}
+</style>
+<main>
+<svg viewBox="0 0 440 160" aria-hidden="true">
+<path fill="#f9c7a3" d="M0 0H440V160H0Z"/>
+<circle cx="310" cy="75" r="48" fill="#fff2ba"/>
+<path fill="#81b7a2" d="M0 72Q82 26 185 96T440 48V160H0"/>
+<path fill="#33837a" d="M0 125Q95 155 218 98T440 113V160H0"/>
+<path fill="#124c42" d="M0 90C125 70 172 210 440 109V160H0"/>
+<path stroke="#124c42" fill="none" stroke-width="3" stroke-linecap="round" d="M95 41q10 0 14 8q6-8 15-8m15-15q7 0 10 6q4-6 10-6"/>
+</svg>
+<section>
+<!-- EDIT YOUR PUBLIC DETAILS HERE. Links update automatically. -->
+<h1>Alex</h1>
+<p>Add a short introduction or opening hours here.</p>
+<div><b>Address</b><span id="address">123 Example Street, Toronto, ON</span></div>
+<div><b>Phone</b><a id="phone">+1 416 555 0100</a></div>
+<div><b>Email</b><a id="email">alex@example.com</a></div>
+<!-- END OF DETAILS -->
+<a id="map">Get directions ↗</a>
+</section>
+</main>
+<script>
+const field = id => document.getElementById(id);
+field('phone').href = 'tel:' + field('phone').textContent.replace(/[^+0-9]/g,'');
+field('email').href = 'mailto:' + field('email').textContent.trim();
+field('map').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(field('address').textContent.trim());
+</script>
+</html>
